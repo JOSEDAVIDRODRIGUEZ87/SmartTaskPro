@@ -9,6 +9,5 @@ namespace SmartTask.Api.Models
         public string Descripcion { get; set; } = string.Empty;
         public bool EstaCompleta { get; set; } = false;
         public DateTime FechaCreacion { get; set; } = DateTime.Now;
-
     }
 }

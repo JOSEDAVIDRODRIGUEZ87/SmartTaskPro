@@ -1,47 +1,75 @@
 import { Component, signal, OnInit, inject } from '@angular/core';
-import { CommonModule } from '@angular/common'; // Necesario para directivas como @for
+import { CommonModule } from '@angular/common';
+import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
 import { TareaService } from './services/tarea.service';
+import { UsuarioService } from './services/usuario.service';
 import { Tarea } from './models/tarea.model';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  // Agregamos CommonModule para poder usar pipes y directivas
-  imports: [CommonModule],
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
 export class App implements OnInit {
-  // 'inject' es la forma moderna de traer servicios en Angular
   private tareaService = inject(TareaService);
+  private usuarioService = inject(UsuarioService);
 
-  // Usamos un 'signal' para la lista de tareas. 
-  // Esto hace que la pantalla se actualice al instante cuando cambian los datos.
+  // --- Signals de Estado ---
   protected tareas = signal<Tarea[]>([]);
-  protected readonly title = signal('SmartTask - Mis Pendientes');
+  protected title = signal('SmartTask Pro');
+  protected mostrandoRegistro = signal(false);
+
+  // --- Formulario de Usuario ---
+  usuarioForm = new FormGroup({
+    nombre: new FormControl('', [Validators.required]),
+    email: new FormControl('', [Validators.required, Validators.email]),
+    password: new FormControl('', [Validators.required, Validators.minLength(6)])
+  });
 
   ngOnInit() {
     this.cargarTareas();
   }
 
+  // --- LÓGICA DE TAREAS ---
   cargarTareas() {
-    // Llamamos al servicio de .NET
     this.tareaService.getTareas().subscribe({
-      next: (data) => {
-        // Actualizamos el signal con los datos que vienen de SQL Server
-        this.tareas.set(data);
-      },
-      error: (err) => {
-        console.error('Error conectando con la API de .NET:', err);
-      }
+      next: (data) => this.tareas.set(data),
+      error: (err) => console.error('Error al cargar tareas:', err)
     });
   }
-  crearTarea(titulo: string) {
-    if (!titulo) return;
-    const nueva = { titulo, descripcion: 'Nueva tarea', estaCompleta: false, fechaCreacion: new Date() };
 
-    this.tareaService.postTarea(nueva).subscribe(() => {
-      this.cargarTareas(); // Refresca la lista automáticamente
+  // AQUÍ ESTÁ LA FUNCIÓN QUE TE FALTABA:
+  crearTarea(titulo: string) {
+    if (!titulo.trim()) return;
+
+    const nueva: Tarea = {
+      titulo,
+      descripcion: 'Nueva tarea',
+      estaCompleta: false,
+      fechaCreacion: new Date()
+    };
+
+    this.tareaService.postTarea(nueva).subscribe({
+      next: () => {
+        this.cargarTareas(); // Refresca la lista
+      },
+      error: (err) => console.error('Error al crear tarea:', err)
     });
+  }
+
+  // --- LÓGICA DE USUARIOS ---
+  registrarUsuario() {
+    if (this.usuarioForm.valid) {
+      this.usuarioService.postUsuario(this.usuarioForm.value as any).subscribe({
+        next: () => {
+          alert('¡Usuario registrado con éxito!');
+          this.usuarioForm.reset();
+          this.mostrandoRegistro.set(false); // Vuelve a la vista de tareas
+        },
+        error: (err) => console.error('Error al registrar usuario:', err)
+      });
+    }
   }
 }

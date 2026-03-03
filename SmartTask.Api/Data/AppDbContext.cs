@@ -1,6 +1,6 @@
 // Los 'using' son como las importaciones (como 'import' en Angular)
 // Nos permiten usar herramientas que otros ya escribieron.
-using Microsoft.EntityFrameworkCore; 
+using Microsoft.EntityFrameworkCore;
 using SmartTask.Api.Models; // Importamos tu modelo 'Tarea'
 
 namespace SmartTask.Api.Data
@@ -18,5 +18,8 @@ namespace SmartTask.Api.Data
         // DbSet representa una TABLA en tu base de datos.
         // Aquí le decimos: "Crea una tabla basada en la clase 'Tarea' y llámala 'Tareas'".
         public DbSet<Tarea> Tareas { get; set; }
+
+        // Aquí le decimos: "Crea una tabla basada en la clase 'Usuario' y llámala 'Usuarios'".
+        public DbSet<Usuario> Usuarios { get; set; }
     }
 }

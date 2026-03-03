@@ -2,14 +2,44 @@
   <header class="main-header">
     <h1>{{ title() }}</h1>
     <p class="subtitle">Gestiona tus pendientes con .NET & Angular</p>
+
+    <nav class="nav-tabs">
+      <button (click)="mostrandoRegistro.set(false)" [class.active]="!mostrandoRegistro()">Mis Tareas</button>
+      <button (click)="mostrandoRegistro.set(true)" [class.active]="mostrandoRegistro()">Registrar Usuario</button>
+    </nav>
   </header>
 
+  @if (mostrandoRegistro()) {
+  <section class="card auth-card">
+    <h2>Crear Cuenta Nueva</h2>
+    <form [formGroup]="usuarioForm" (ngSubmit)="registrarUsuario()">
+      <div class="form-group">
+        <label>Nombre Completo</label>
+        <input formControlName="nombre" type="text" placeholder="Ej. Juan Pérez">
+      </div>
+
+      <div class="form-group">
+        <label>Correo Electrónico</label>
+        <input formControlName="email" type="email" placeholder="correo@ejemplo.com">
+      </div>
+
+      <div class="form-group">
+        <label>Contraseña</label>
+        <input formControlName="password" type="password" placeholder="Mínimo 6 caracteres">
+      </div>
+
+      <button type="submit" class="btn-primary full-width" [disabled]="usuarioForm.invalid">
+        Crear Usuario
+      </button>
+    </form>
+  </section>
+  }
+
+  @else {
   <section class="card add-task-card">
     <div class="input-group">
-      <input #txtTitulo 
-             type="text" 
-             placeholder="¿Qué tienes pendiente hoy?" 
-             (keyup.enter)="crearTarea(txtTitulo.value); txtTitulo.value=''">
+      <input #txtTitulo type="text" placeholder="¿Qué tienes pendiente hoy?"
+        (keyup.enter)="crearTarea(txtTitulo.value); txtTitulo.value=''">
       <button class="btn-primary" (click)="crearTarea(txtTitulo.value); txtTitulo.value=''">
         <span>+</span> Agregar
       </button>
@@ -24,26 +54,27 @@
 
     <div class="task-grid">
       @for (tarea of tareas(); track tarea.id) {
-        <div class="task-card" [class.completed]="tarea.estaCompleta">
-          <div class="task-content">
-            <label class="checkbox-container">
-              <input type="checkbox" [checked]="tarea.estaCompleta">
-              <span class="checkmark"></span>
-            </label>
-            <div class="task-text">
-              <strong>{{ tarea.titulo }}</strong>
-              <p>{{ tarea.descripcion }}</p>
-            </div>
+      <div class="task-card" [class.completed]="tarea.estaCompleta">
+        <div class="task-content">
+          <label class="checkbox-container">
+            <input type="checkbox" [checked]="tarea.estaCompleta">
+            <span class="checkmark"></span>
+          </label>
+          <div class="task-text">
+            <strong>{{ tarea.titulo }}</strong>
+            <p>{{ tarea.descripcion }}</p>
           </div>
-          <button class="btn-icon delete" title="Eliminar tarea">🗑️</button>
         </div>
+        <button class="btn-icon delete" title="Eliminar tarea">🗑️</button>
+      </div>
       } @empty {
-        <div class="empty-state">
-          <div class="icon">📭</div>
-          <p>No hay tareas pendientes</p>
-          <small>El servidor en puerto 5039 está listo.</small>
-        </div>
+      <div class="empty-state">
+        <div class="icon">📭</div>
+        <p>No hay tareas pendientes</p>
+        <small>El servidor en puerto 5039 está listo.</small>
+      </div>
       }
     </div>
   </main>
+  }
 </div>

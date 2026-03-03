@@ -141,3 +141,4 @@ D:\proyectos\SmartTaskPro\SmartTask.Api\obj\Debug\net8.0\refint\SmartTask.Api.dl
 D:\proyectos\SmartTaskPro\SmartTask.Api\obj\Debug\net8.0\SmartTask.Api.pdb
 D:\proyectos\SmartTaskPro\SmartTask.Api\obj\Debug\net8.0\SmartTask.Api.genruntimeconfig.cache
 D:\proyectos\SmartTaskPro\SmartTask.Api\obj\Debug\net8.0\ref\SmartTask.Api.dll
+D:\proyectos\SmartTaskPro\SmartTask.Api\obj\Debug\net8.0\SmartTask.Api.sourcelink.json
