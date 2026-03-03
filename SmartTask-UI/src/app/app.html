@@ -1,0 +1,49 @@
+<div class="app-container">
+  <header class="main-header">
+    <h1>{{ title() }}</h1>
+    <p class="subtitle">Gestiona tus pendientes con .NET & Angular</p>
+  </header>
+
+  <section class="card add-task-card">
+    <div class="input-group">
+      <input #txtTitulo 
+             type="text" 
+             placeholder="¿Qué tienes pendiente hoy?" 
+             (keyup.enter)="crearTarea(txtTitulo.value); txtTitulo.value=''">
+      <button class="btn-primary" (click)="crearTarea(txtTitulo.value); txtTitulo.value=''">
+        <span>+</span> Agregar
+      </button>
+    </div>
+  </section>
+
+  <main class="task-container">
+    <div class="list-header">
+      <h2>Mis Tareas</h2>
+      <span class="badge">{{ tareas().length }} total</span>
+    </div>
+
+    <div class="task-grid">
+      @for (tarea of tareas(); track tarea.id) {
+        <div class="task-card" [class.completed]="tarea.estaCompleta">
+          <div class="task-content">
+            <label class="checkbox-container">
+              <input type="checkbox" [checked]="tarea.estaCompleta">
+              <span class="checkmark"></span>
+            </label>
+            <div class="task-text">
+              <strong>{{ tarea.titulo }}</strong>
+              <p>{{ tarea.descripcion }}</p>
+            </div>
+          </div>
+          <button class="btn-icon delete" title="Eliminar tarea">🗑️</button>
+        </div>
+      } @empty {
+        <div class="empty-state">
+          <div class="icon">📭</div>
+          <p>No hay tareas pendientes</p>
+          <small>El servidor en puerto 5039 está listo.</small>
+        </div>
+      }
+    </div>
+  </main>
+</div>

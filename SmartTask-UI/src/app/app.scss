@@ -1,0 +1,166 @@
+// Variables de color
+$primary: #4f46e5;
+$primary-hover: #4338ca;
+$bg: #f8fafc;
+$text-main: #1e293b;
+$text-muted: #64748b;
+$white: #ffffff;
+$border: #e2e8f0;
+
+.app-container {
+    max-width: 800px;
+    margin: 3rem auto;
+    padding: 0 1.5rem;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: $text-main;
+}
+
+.main-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+
+    h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 0.5rem;
+        color: $primary;
+    }
+
+    .subtitle {
+        color: $text-muted;
+        font-size: 1.1rem;
+    }
+}
+
+.card {
+    background: $white;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    border: 1px solid $border;
+}
+
+.input-group {
+    display: flex;
+    gap: 0.75rem;
+
+    input {
+        flex: 1;
+        padding: 0.8rem 1rem;
+        border-radius: 0.6rem;
+        border: 1px solid $border;
+        font-size: 1rem;
+        transition: all 0.2s;
+
+        &:focus {
+            outline: none;
+            border-color: $primary;
+            box-shadow: 0 0 0 3px rgba($primary, 0.1);
+        }
+    }
+}
+
+.btn-primary {
+    background: $primary;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 0.6rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+
+    &:hover {
+        background: $primary-hover;
+    }
+}
+
+.task-container {
+    margin-top: 2rem;
+
+    .list-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+
+        h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .badge {
+            background: $border;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.85rem;
+        }
+    }
+}
+
+.task-card {
+    background: $white;
+    margin-bottom: 0.75rem;
+    padding: 1rem;
+    border-radius: 0.8rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid $border;
+    transition: transform 0.1s;
+
+    &:hover {
+        transform: translateY(-2px);
+        border-color: $primary;
+    }
+
+    .task-content {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .task-text {
+        strong {
+            display: block;
+            font-size: 1.05rem;
+        }
+
+        p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: $text-muted;
+        }
+    }
+}
+
+.btn-icon.delete {
+    background: transparent;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 0.4rem;
+
+    &:hover {
+        background: #fee2e2;
+    }
+}
+
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: #f1f5f9;
+    border-radius: 1rem;
+    border: 2px dashed $border;
+
+    .icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+
+    p {
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+    }
+}

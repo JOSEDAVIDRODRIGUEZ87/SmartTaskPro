@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "kEp6jdJWR7e7eGapRARGGj1Wg620dUP5hPRXWDWGZI0=",
+  "Source": "SmartTask.Api",
+  "BasePath": "_content/SmartTask.Api",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}
